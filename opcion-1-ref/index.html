@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Malva Studio · Salón de belleza y color en San Salvador</title>
+  <meta name="description" content="Salón de belleza especializado en color, cortes, botox capilar y peinados de novia. Precios visibles: corte $12, color desde $25. Reserva por WhatsApp.">
+  <meta name="theme-color" content="#7A2E5A">
+
+  <!-- Open Graph (vista previa al compartir en Instagram / WhatsApp) -->
+  <meta property="og:title" content="Malva Studio · Tu color, hecho a mano">
+  <meta property="og:description" content="Corte $12 · Color desde $25 · Botox capilar $65 · Peinado de novia $50. Reserva por WhatsApp.">
+  <meta property="og:type" content="website">
+
+  <!-- Activa las animaciones solo si hay JavaScript (evita contenido oculto sin JS) -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+
+  <!-- Estilos (rutas relativas, compatibles con GitHub Pages en subdirectorio) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- SECCIÓN: Sprite de íconos SVG (se reutilizan con <use href="#i-...">) -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-whatsapp" viewBox="0 0 24 24">
+      <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M9.1 7.8c-.3 0-.7.1-.9.5-.3.4-.9 1-.9 2.3s1 2.6 1.1 2.8c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.1-.7.1l-.8 1c-.1.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>
+    </symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/><path d="M9 14.5a3 3 0 0 0 3 3"/>
+    </symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.2 2.2M15.5 15.5l2.2 2.2M6.3 17.7l2.2-2.2M15.5 8.5l2.2-2.2"/>
+    </symbol>
+    <symbol id="i-ring" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="15" r="6"/><path d="m9 5 1.5-2h3L15 5l-3 4-3-4Z"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9L12 2.8Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m5 12.5 4.5 4.5L19 7.5"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/>
+    </symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15V3Z"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M4 7h16M4 12h16M4 17h10"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="i-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 7-5 5 5 5M15 7l5 5-5 5"/>
+    </symbol>
+    <symbol id="i-spark4" viewBox="0 0 24 24"><path d="M12 2c.6 4.9 2.6 7.4 10 10-7.4 2.6-9.4 5.1-10 10-.6-4.9-2.6-7.4-10-10 7.4-2.6 9.4-5.1 10-10Z" fill="currentColor"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- SECCIÓN: Encabezado y navegación -->
+  <header class="site-header" id="top">
+    <span class="scroll-progress" aria-hidden="true"></span>
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Malva Studio, ir al inicio">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">Malva<span class="brand__sub">studio</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <ul class="site-nav__list">
+          <li><a href="#precios">Precios</a></li>
+          <li><a href="#antes-despues">Antes y después</a></li>
+          <li><a href="#equipo">Estilistas</a></li>
+          <li><a href="#portafolio">Portafolio</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
+          <li><a href="#visitanos">Visítanos</a></li>
+        </ul>
+        <a class="btn btn--primary site-nav__cta" href="https://wa.me/503XXXXXXXX?text=Hola%20Malva%20Studio%2C%20quiero%20reservar%20una%20cita.%20%C2%BFQu%C3%A9%20horarios%20tienen%20disponibles%3F" data-wa="Hola Malva Studio, quiero reservar una cita. ¿Qué horarios tienen disponibles?" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          Reservar
+        </a>
+      </nav>
+
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú">
+        <svg class="icon icon--menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- SECCIÓN: Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="hero__blob hero__blob--a"></span>
+        <span class="hero__blob hero__blob--b"></span>
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow hero-in" style="--d: 0ms">Salón de belleza · San Salvador</p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="line"><span class="hero-line" style="--d: 120ms">Tu color,</span></span>
+            <span class="line line--brush">
+              <em class="hero-line" style="--d: 260ms">hecho a mano.</em>
+              <svg class="brush" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d="M6 18C70 8 160 5 314 14" />
+              </svg>
+            </span>
+          </h1>
+          <p class="hero__lead hero-in" style="--d: 420ms">
+            Balayage, cortes y peinados de novia con estilistas que diagnostican antes de aplicar.
+            Ves el precio aquí, escribes por WhatsApp y llegas sin sorpresas.
+          </p>
+
+          <!-- Precios visibles: cada chip lleva al cotizador con el servicio ya marcado -->
+          <ul class="price-chips" aria-label="Precios destacados">
+            <li class="hero-in" style="--d: 540ms">
+              <a href="#precios" data-preselect="corte">
+                <span>Corte</span>
+                <strong><span data-count="12" data-prefix="$">$12</span></strong>
+                <svg class="icon chip-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+                <span class="visually-hidden">: agregar a mi cotización</span>
+              </a>
+            </li>
+            <li class="hero-in" style="--d: 610ms">
+              <a href="#precios" data-preselect="color">
+                <span>Color completo</span>
+                <strong><small>desde</small> <span data-count="25" data-prefix="$">$25</span></strong>
+                <svg class="icon chip-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+                <span class="visually-hidden">: agregar a mi cotización</span>
+              </a>
+            </li>
+            <li class="hero-in" style="--d: 680ms">
+              <a href="#precios" data-preselect="botox">
+                <span>Botox capilar</span>
+                <strong><span data-count="65" data-prefix="$">$65</span></strong>
+                <svg class="icon chip-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+                <span class="visually-hidden">: agregar a mi cotización</span>
+              </a>
+            </li>
+            <li class="hero-in" style="--d: 750ms">
+              <a href="#precios" data-preselect="novia">
+                <span>Peinado de novia</span>
+                <strong><span data-count="50" data-prefix="$">$50</span></strong>
+                <svg class="icon chip-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+                <span class="visually-hidden">: agregar a mi cotización</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="hero__actions hero-in" style="--d: 860ms">
+            <a class="btn btn--primary btn--lg btn--shine" href="https://wa.me/503XXXXXXXX?text=Hola%20Malva%20Studio%2C%20quiero%20reservar%20una%20cita.%20%C2%BFQu%C3%A9%20horarios%20tienen%20disponibles%3F" data-wa="Hola Malva Studio, quiero reservar una cita. ¿Qué horarios tienen disponibles?" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Reservar por WhatsApp
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#precios">
+              Arma tu cita y calcula
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+
+          <dl class="hero__stats hero-in" style="--d: 960ms">
+            <div><dt>Calificación en Google</dt><dd><span data-count="4.9" data-decimals="1">4.9</span><svg class="icon icon--star" aria-hidden="true"><use href="#i-star"/></svg></dd></div>
+            <div><dt>Seguidoras en Instagram</dt><dd><span data-count="12" data-suffix="k">12k</span></dd></div>
+            <div><dt>Años coloreando</dt><dd><span data-count="9">9</span></dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__visual hero-in" style="--d: 300ms" data-parallax>
+          <svg class="sparkle sparkle--1" aria-hidden="true" focusable="false"><use href="#i-spark4"/></svg>
+          <svg class="sparkle sparkle--2" aria-hidden="true" focusable="false"><use href="#i-spark4"/></svg>
+          <svg class="sparkle sparkle--3" aria-hidden="true" focusable="false"><use href="#i-spark4"/></svg>
+
+          <!-- Probador de tono: la foto cambia de color al elegir un tono -->
+          <div class="mirror ph" data-depth="6" data-mirror role="img" aria-label="Cabello largo ondulado en tono 7.4 cobre" style="--ph-a: #D9824F; --ph-b: #B4532A">
+            <img class="real-photo" src="assets/img/hero-espejo.jpg" alt="" onerror="this.remove()">
+            <div class="mirror__dye ph" data-mirror-dye aria-hidden="true"></div>
+            <span class="ph__label" data-tone-label>Foto principal · Tono 7.4 Cobre</span>
+          </div>
+
+          <div class="float-card float-card--guarantee" data-depth="-10">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <p><strong>Garantía de color</strong> 7 días para ajustes sin costo</p>
+          </div>
+
+          <!-- Carta de color: firma visual del sitio (interactiva) -->
+          <figure class="tone-card" data-depth="-16">
+            <figcaption>Prueba un tono</figcaption>
+            <div class="tone-card__list" role="group" aria-label="Elegir tono para la foto">
+              <button class="tone-btn" type="button" aria-pressed="false" data-tone="4.0 Chocolate" data-a="#6E4433" data-b="#4A2C22"><span class="tone" style="--tone: var(--tone-chocolate)"></span>4.0<span class="visually-hidden"> Chocolate</span></button>
+              <button class="tone-btn" type="button" aria-pressed="false" data-tone="6.3 Avellana" data-a="#A06A46" data-b="#7B4B2E"><span class="tone" style="--tone: var(--tone-avellana)"></span>6.3<span class="visually-hidden"> Avellana</span></button>
+              <button class="tone-btn" type="button" aria-pressed="true" data-tone="7.4 Cobre" data-a="#D9824F" data-b="#B4532A"><span class="tone" style="--tone: var(--tone-cobre)"></span>7.4<span class="visually-hidden"> Cobre</span></button>
+              <button class="tone-btn" type="button" aria-pressed="false" data-tone="8.3 Miel" data-a="#E2B479" data-b="#C98A4B"><span class="tone" style="--tone: var(--tone-miel)"></span>8.3<span class="visually-hidden"> Miel</span></button>
+              <button class="tone-btn" type="button" aria-pressed="false" data-tone="10.1 Perla" data-a="#F3E6CF" data-b="#E3CDA8"><span class="tone" style="--tone: var(--tone-perla)"></span>10.1<span class="visually-hidden"> Perla</span></button>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: Franja de confianza (marquesina) -->
+    <section class="trust" aria-label="Por qué elegirnos">
+      <div class="marquee">
+        <ul class="marquee__group">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg> Diagnóstico de color gratis</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-spark4"/></svg> Productos sin amoníaco</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Citas puntuales, sin esperas</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Garantía de color 7 días</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-spark4"/></svg> Precios claros antes de escribir</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-scissors"/></svg> Estilistas certificadas</li>
+        </ul>
+        <ul class="marquee__group" aria-hidden="true">
+          <li><svg class="icon"><use href="#i-drop"/></svg> Diagnóstico de color gratis</li>
+          <li><svg class="icon"><use href="#i-spark4"/></svg> Productos sin amoníaco</li>
+          <li><svg class="icon"><use href="#i-clock"/></svg> Citas puntuales, sin esperas</li>
+          <li><svg class="icon"><use href="#i-shield"/></svg> Garantía de color 7 días</li>
+          <li><svg class="icon"><use href="#i-spark4"/></svg> Precios claros antes de escribir</li>
+          <li><svg class="icon"><use href="#i-scissors"/></svg> Estilistas certificadas</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: Precios — Cotizador "Arma tu cita" -->
+    <section class="section" id="precios" aria-labelledby="precios-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">01</span> Precios y cotizador</p>
+            <h2 class="section-title reveal" id="precios-title">Arma tu cita, <em>mira tu precio</em></h2>
+          </div>
+          <p class="section-head__aside reveal">
+            Elige el largo de tu cabello y los servicios que quieres. Te armamos el ticket al instante
+            y lo envías por WhatsApp con un toque.
+          </p>
+        </header>
+
+        <div class="builder" data-builder>
+          <div class="builder__main">
+
+            <!-- Paso 1: largo del cabello (cambia los precios variables) -->
+            <fieldset class="step-block reveal">
+              <legend><span class="step-block__num" aria-hidden="true">1</span> ¿Qué largo tiene tu cabello?</legend>
+              <div class="length">
+                <label class="length-opt">
+                  <input class="visually-hidden" type="radio" name="largo" value="0" checked>
+                  <span class="length-opt__card">
+                    <svg viewBox="0 0 40 48" aria-hidden="true" focusable="false">
+                      <path class="hair-sh" d="M6 48c1-7 7-10 14-10s13 3 14 10Z"/>
+                      <path class="hair" d="M11 22c-1-9 3-15 9-15s10 6 9 15c-2-5-5-7-9-7s-7 2-9 7Z"/>
+                      <circle class="hair-face" cx="20" cy="21" r="7"/>
+                    </svg>
+                    <strong>Corto</strong>
+                    <small>Arriba del hombro</small>
+                  </span>
+                </label>
+                <label class="length-opt">
+                  <input class="visually-hidden" type="radio" name="largo" value="1">
+                  <span class="length-opt__card">
+                    <svg viewBox="0 0 40 48" aria-hidden="true" focusable="false">
+                      <path class="hair-sh" d="M6 48c1-7 7-10 14-10s13 3 14 10Z"/>
+                      <path class="hair" d="M9 34V20c0-8 5-13 11-13s11 5 11 13v14c-3 0-4-2-4-5v-8c-2-3-4-5-7-5s-5 2-7 5v8c0 3-1 5-4 5Z"/>
+                      <circle class="hair-face" cx="20" cy="21" r="7"/>
+                    </svg>
+                    <strong>Medio</strong>
+                    <small>Al hombro</small>
+                  </span>
+                </label>
+                <label class="length-opt">
+                  <input class="visually-hidden" type="radio" name="largo" value="2">
+                  <span class="length-opt__card">
+                    <svg viewBox="0 0 40 48" aria-hidden="true" focusable="false">
+                      <path class="hair-sh" d="M6 48c1-7 7-10 14-10s13 3 14 10Z"/>
+                      <path class="hair" d="M8 47V20c0-8 5-13 12-13s12 5 12 13v27c-3 0-5-3-5-7V21c-2-3-4-5-7-5s-5 2-7 5v19c0 4-2 7-5 7Z"/>
+                      <circle class="hair-face" cx="20" cy="21" r="7"/>
+                    </svg>
+                    <strong>Largo</strong>
+                    <small>Debajo del hombro</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Paso 2: servicios. data-prices = corto,medio,largo · data-mins = duración -->
+            <fieldset class="step-block reveal">
+              <legend><span class="step-block__num" aria-hidden="true">2</span> Elige tus servicios</legend>
+
+              <div class="filters" role="group" aria-label="Filtrar servicios por categoría">
+                <button class="filter is-active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+                <button class="filter" type="button" data-filter="corte" aria-pressed="false">Corte y peinado</button>
+                <button class="filter" type="button" data-filter="color" aria-pressed="false">Color</button>
+                <button class="filter" type="button" data-filter="tratamiento" aria-pressed="false">Tratamientos</button>
+                <button class="filter" type="button" data-filter="novia" aria-pressed="false">Novias y eventos</button>
+              </div>
+
+              <div class="svc-grid">
+                <label class="svc" data-category="corte">
+                  <input class="visually-hidden" type="checkbox" name="svc" value="corte" data-name="Corte de dama" data-prices="12,12,12" data-mins="45">
+                  <span class="svc__card">
+                    <span class="svc__icon" aria-hidden="true"><svg class="icon"><use href="#i-scissors"/></svg></span>
+                    <span class="svc__info">
+                      <span class="svc__name">Corte de dama</span>
+                      <span class="svc__desc">Lavado, corte y secado con forma</span>
+                      <span class="svc__meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 45 min</span>
+                    </span>
+                    <span class="svc__price"><span class="svc__amount" data-amount>$12</span></span>
+                    <span class="svc__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                  </span>
+                </label>
+
+                <label class="svc" data-category="corte">
+                  <input class="visually-hidden" type="checkbox" name="svc" value="brushing" data-name="Lavado y brushing" data-prices="10,12,15" data-mins="40">
+                  <span class="svc__card">
+                    <span class="svc__icon" aria-hidden="true"><svg class="icon"><use href="#i-scissors"/></svg></span>
+                    <span class="svc__info">
+                      <span class="svc__name">Lavado y brushing</span>
+                      <span class="svc__desc">Ondas suaves o liso pulido</span>
+                      <span class="svc__meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 40 min</span>
+                    </span>
+                    <span class="svc__price"><span class="svc__amount" data-amount>$10</span><small>según largo</small></span>
+                    <span class="svc__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                  </span>
+                </label>
+
+                <label class="svc" data-category="color">
+                  <input class="visually-hidden" type="checkbox" name="svc" value="color" data-name="Color completo" data-prices="25,32,40" data-mins="120" data-group="color">
+                  <span class="svc__card">
+                    <span class="svc__icon" aria-hidden="true"><svg class="icon"><use href="#i-drop"/></svg></span>
+                    <span class="svc__info">
+                      <span class="svc__name">Color completo <span class="tag">Más pedido</span></span>
+                      <span class="svc__desc">Raíz a puntas con diagnóstico</span>
+                      <span class="svc__meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 2 h</span>
+                    </span>
+                    <span class="svc__price"><span class="svc__amount" data-amount>$25</span><small>según largo</small></span>
+                    <span class="svc__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                  </span>
+                </label>
+
+                <label class="svc" data-category="color">
+                  <input class="visually-hidden" type="checkbox" name="svc" value="retoque" data-name="Retoque de raíz" data-prices="20,20,20" data-mins="75" data-group="color">
+                  <span class="svc__card">
+                    <span class="svc__icon" aria-hidden="true"><svg class="icon"><use href="#i-drop"/></svg></span>
+                    <span class="svc__info">
+                      <span class="svc__name">Retoque de raíz</span>
+                      <span class="svc__desc">Hasta 3 cm, mismo tono</span>
+                      <span class="svc__meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 1 h 15 min</span>
+                    </span>
+                    <span class="svc__price"><span class="svc__amount" data-amount>$20</span></span>
+                    <span class="svc__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                  </span>
+                </label>
+
+                <label class="svc" data-category="color">
+                  <input class="visually-hidden" type="checkbox" name="svc" value="balayage" data-name="Balayage o babylights" data-prices="85,100,120" data-mins="210" data-group="color">
+                  <span class="svc__card">
+                    <span class="svc__icon" aria-hidden="true"><svg class="icon"><use href="#i-drop"/></svg></span>
+                    <span class="svc__info">
+                      <span class="svc__name">Balayage o babylights</span>
+                      <span class="svc__desc">Aclarado a mano alzada y matiz</span>
+                      <span class="svc__meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 3 h 30 min</span>
+                    </span>
+                    <span class="svc__price"><span class="svc__amount" data-amount>$85</span><small>según largo</small></span>
+                    <span class="svc__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                  </span>
+                </label>
+
+                <label class="svc" data-category="tratamiento">
+                  <input class="visually-hidden" type="checkbox" name="svc" value="botox" data-name="Botox capilar" data-prices="65,65,65" data-mins="120">
+                  <span class="svc__card">
+                    <span class="svc__icon" aria-hidden="true"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+                    <span class="svc__info">
+                      <span class="svc__name">Botox capilar</span>
+                      <span class="svc__desc">Reconstrucción, brillo, cero frizz</span>
+                      <span class="svc__meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 2 h</span>
+                    </span>
+                    <span class="svc__price"><span class="svc__amount" data-amount>$65</span></span>
+                    <span class="svc__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                  </span>
+                </label>
+
+                <label class="svc" data-category="tratamiento">
+                  <input class="visually-hidden" type="checkbox" name="svc" value="keratina" data-name="Keratina alisadora" data-prices="55,65,80" data-mins="150">
+                  <span class="svc__card">
+                    <span class="svc__icon" aria-hidden="true"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+                    <span class="svc__info">
+                      <span class="svc__name">Keratina alisadora</span>
+                      <span class="svc__desc">Alisado de 3 a 4 meses</span>
+                      <span class="svc__meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 2 h 30 min</span>
+                    </span>
+                    <span class="svc__price"><span class="svc__amount" data-amount>$55</span><small>según largo</small></span>
+                    <span class="svc__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                  </span>
+                </label>
+
+                <label class="svc" data-category="novia">
+                  <input class="visually-hidden" type="checkbox" name="svc" value="novia" data-name="Peinado de novia" data-prices="50,50,50" data-mins="90">
+                  <span class="svc__card">
+                    <span class="svc__icon" aria-hidden="true"><svg class="icon"><use href="#i-ring"/></svg></span>
+                    <span class="svc__info">
+                      <span class="svc__name">Peinado de novia <span class="tag">Incluye prueba</span></span>
+                      <span class="svc__desc">Recogido o semirecogido</span>
+                      <span class="svc__meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 1 h 30 min</span>
+                    </span>
+                    <span class="svc__price"><span class="svc__amount" data-amount>$50</span></span>
+                    <span class="svc__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                  </span>
+                </label>
+
+                <label class="svc" data-category="novia">
+                  <input class="visually-hidden" type="checkbox" name="svc" value="social" data-name="Peinado social" data-prices="30,35,40" data-mins="60">
+                  <span class="svc__card">
+                    <span class="svc__icon" aria-hidden="true"><svg class="icon"><use href="#i-ring"/></svg></span>
+                    <span class="svc__info">
+                      <span class="svc__name">Peinado social</span>
+                      <span class="svc__desc">Graduaciones y eventos</span>
+                      <span class="svc__meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 1 h</span>
+                    </span>
+                    <span class="svc__price"><span class="svc__amount" data-amount>$30</span><small>según largo</small></span>
+                    <span class="svc__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Ticket de salón: resumen en vivo de la cotización -->
+          <aside class="ticket reveal" id="ticket" aria-labelledby="ticket-title">
+            <div class="ticket__paper">
+              <p class="ticket__brand"><span>Malva · Cotización</span><span data-ticket-date></span></p>
+              <h3 class="ticket__title" id="ticket-title" tabindex="-1">Tu cita</h3>
+              <p class="ticket__length">Largo de cabello: <strong data-ticket-length>Corto</strong></p>
+
+              <p class="ticket__empty" data-ticket-empty>
+                <svg class="icon" aria-hidden="true"><use href="#i-scissors"/></svg>
+                Marca uno o más servicios para ver tu total.
+              </p>
+              <ul class="ticket__items" data-ticket-items></ul>
+
+              <div class="ticket__nudge" data-ticket-nudge hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-spark4"/></svg>
+                <p data-ticket-nudge-text></p>
+                <button type="button" class="ticket__nudge-btn" data-ticket-nudge-btn>Agregar</button>
+              </div>
+              <p class="ticket__combo" data-ticket-combo hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-spark4"/></svg>
+                <span>Combo Brillo aplicado</span>
+                <strong>−$10</strong>
+              </p>
+
+              <dl class="ticket__totals">
+                <div><dt>Tiempo aprox.</dt><dd data-ticket-time>—</dd></div>
+                <div class="ticket__total"><dt>Total estimado</dt><dd data-ticket-total>$0</dd></div>
+              </dl>
+              <p class="visually-hidden" aria-live="polite" data-ticket-status></p>
+
+              <a class="btn btn--primary btn--lg ticket__cta" data-ticket-cta href="https://wa.me/503XXXXXXXX" data-wa="Hola Malva Studio, quiero reservar una cita. ¿Me ayudan a elegir el servicio?" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                <span data-ticket-cta-text>Pregúntanos por WhatsApp</span>
+              </a>
+              <p class="ticket__note">El precio final se confirma con una foto de tu cabello. Sin compromiso. Precios de ejemplo en USD.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Barra de cotización fija (solo móvil) -->
+      <div class="quote-bar" data-quote-bar inert>
+        <p class="quote-bar__sum"><span data-quote-count>0 servicios</span><strong data-quote-total>$0</strong></p>
+        <a class="btn btn--light" href="#ticket">Ver ticket</a>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: Antes y después (comparador) -->
+    <section class="section section--tint" id="antes-despues" aria-labelledby="ad-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">02</span> Antes y después</p>
+            <h2 class="section-title reveal" id="ad-title">Desliza y mira <em>la diferencia</em></h2>
+          </div>
+          <p class="section-head__aside reveal">Trabajos reales de nuestras estilistas, sin filtros. Elige un caso y arrastra la barra.</p>
+        </header>
+
+        <div class="ba">
+          <div class="compare reveal" data-case="balayage" style="--pos: 50%">
+            <div class="compare__layer compare__layer--before ph" role="img" aria-label="Antes del servicio">
+              <img class="real-photo" src="assets/img/caso-balayage-antes.jpg" alt="" data-for="balayage" onerror="this.remove()">
+              <img class="real-photo" src="assets/img/caso-cobre-antes.jpg" alt="" loading="lazy" data-for="cobre" onerror="this.remove()">
+              <img class="real-photo" src="assets/img/caso-botox-antes.jpg" alt="" loading="lazy" data-for="botox" onerror="this.remove()">
+              <span class="compare__tag">Antes</span>
+            </div>
+            <div class="compare__layer compare__layer--after ph" role="img" aria-label="Después del servicio">
+              <img class="real-photo" src="assets/img/caso-balayage-despues.jpg" alt="" data-for="balayage" onerror="this.remove()">
+              <img class="real-photo" src="assets/img/caso-cobre-despues.jpg" alt="" loading="lazy" data-for="cobre" onerror="this.remove()">
+              <img class="real-photo" src="assets/img/caso-botox-despues.jpg" alt="" loading="lazy" data-for="botox" onerror="this.remove()">
+              <span class="compare__tag compare__tag--after">Después</span>
+            </div>
+            <div class="compare__divider" aria-hidden="true">
+              <span class="compare__knob"><svg class="icon"><use href="#i-handle"/></svg></span>
+            </div>
+            <label class="visually-hidden" for="compare-range">Deslizar para comparar antes y después</label>
+            <input class="compare__range" id="compare-range" type="range" min="0" max="100" value="50" aria-valuetext="50% mostrando después">
+          </div>
+
+          <div class="ba__side">
+            <div class="cases reveal" role="group" aria-label="Elegir caso de antes y después">
+              <button class="case is-active" type="button" data-case="balayage" aria-pressed="true">
+                <span class="tone" style="--tone: var(--tone-miel)" aria-hidden="true"></span>
+                <span><strong>Balayage miel</strong><small>De castaño opaco a miel luminoso</small></span>
+              </button>
+              <button class="case" type="button" data-case="cobre" aria-pressed="false">
+                <span class="tone" style="--tone: var(--tone-cobre)" aria-hidden="true"></span>
+                <span><strong>Cobre intenso</strong><small>Color completo sobre canas</small></span>
+              </button>
+              <button class="case" type="button" data-case="botox" aria-pressed="false">
+                <span class="tone" style="--tone: var(--tone-chocolate)" aria-hidden="true"></span>
+                <span><strong>Botox capilar</strong><small>Frizz controlado en una sesión</small></span>
+              </button>
+            </div>
+
+            <div class="case-detail reveal" aria-live="polite">
+              <p class="case-detail__meta" data-case-meta>Andrea M. · 3 h 30 min</p>
+              <p class="case-detail__price" data-case-price><small>Este resultado:</small> <span data-case-amount>$95</span></p>
+              <a class="btn btn--primary" href="https://wa.me/503XXXXXXXX" data-wa="Hola Malva Studio, vi el antes y después de Balayage miel y quiero algo similar." data-case-cta target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                Quiero este resultado
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: Equipo de estilistas -->
+    <section class="section" id="equipo" aria-labelledby="equipo-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">03</span> Estilistas</p>
+            <h2 class="section-title reveal" id="equipo-title">Elige <em>quién te atiende</em></h2>
+          </div>
+          <p class="section-head__aside reveal">Cada estilista tiene su especialidad. Mira su trabajo en Instagram y reserva directo con ella.</p>
+        </header>
+
+        <ul class="team">
+          <li class="stylist reveal">
+            <div class="stylist__photo ph ph--malva" role="img" aria-label="Retrato de Andrea Molina, colorista">
+              <img class="real-photo" src="assets/img/estilista-andrea.jpg" alt="" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="stylist__body">
+              <p class="stylist__role">Colorista senior · 9 años</p>
+              <h3>Andrea Molina</h3>
+              <p>Balayage, rubios y correcciones de color.</p>
+              <div class="stylist__links">
+                <a href="https://wa.me/503XXXXXXXX" data-wa="Hola Malva Studio, quiero reservar con Andrea (color)." target="_blank" rel="noopener">Reservar con Andrea <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="stylist__ig" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram de Andrea Molina"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+              </div>
+            </div>
+          </li>
+
+          <li class="stylist reveal">
+            <div class="stylist__photo ph ph--rose" role="img" aria-label="Retrato de Karla Rivas, especialista en peinados">
+              <img class="real-photo" src="assets/img/estilista-karla.jpg" alt="" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="stylist__body">
+              <p class="stylist__role">Cortes y novias · 7 años</p>
+              <h3>Karla Rivas</h3>
+              <p>Cortes con forma, recogidos y peinados de novia.</p>
+              <div class="stylist__links">
+                <a href="https://wa.me/503XXXXXXXX" data-wa="Hola Malva Studio, quiero reservar con Karla (corte o peinado)." target="_blank" rel="noopener">Reservar con Karla <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="stylist__ig" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram de Karla Rivas"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+              </div>
+            </div>
+          </li>
+
+          <li class="stylist reveal">
+            <div class="stylist__photo ph ph--miel" role="img" aria-label="Retrato de Sofía Herrera, especialista en tratamientos">
+              <img class="real-photo" src="assets/img/estilista-sofia.jpg" alt="" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="stylist__body">
+              <p class="stylist__role">Tratamientos · 5 años</p>
+              <h3>Sofía Herrera</h3>
+              <p>Botox capilar, keratina y cabello dañado.</p>
+              <div class="stylist__links">
+                <a href="https://wa.me/503XXXXXXXX" data-wa="Hola Malva Studio, quiero reservar con Sofía (tratamiento)." target="_blank" rel="noopener">Reservar con Sofía <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="stylist__ig" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram de Sofía Herrera"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: Portafolio estilo Instagram -->
+    <section class="section section--tint" id="portafolio" aria-labelledby="portafolio-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">04</span> Portafolio</p>
+            <h2 class="section-title reveal" id="portafolio-title">Lo que sale <em>de nuestras sillas</em></h2>
+          </div>
+          <a class="btn btn--ghost reveal" href="https://instagram.com/" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
+            @malva.studio
+          </a>
+        </header>
+
+        <ul class="gallery">
+          <li class="gallery__item gallery__item--tall reveal">
+            <div class="ph ph--miel" role="img" aria-label="Balayage miel en cabello largo ondulado"><img class="real-photo" src="assets/img/trabajo-balayage-miel.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+            <p><strong>Balayage miel</strong></p>
+          </li>
+          <li class="gallery__item reveal">
+            <div class="ph ph--cobre" role="img" aria-label="Color cobre intenso en cabello largo con trenza"><img class="real-photo" src="assets/img/trabajo-cobre.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+            <p><strong>Cobre 7.4</strong></p>
+          </li>
+          <li class="gallery__item reveal">
+            <div class="ph ph--rose" role="img" aria-label="Recogido de novia con estrellas y perlas"><img class="real-photo" src="assets/img/trabajo-novia.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+            <p><strong>Recogido de novia</strong></p>
+          </li>
+          <li class="gallery__item reveal">
+            <div class="ph ph--chocolate" role="img" aria-label="Bob castaño liso y con brillo después de botox capilar"><img class="real-photo" src="assets/img/trabajo-botox.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+            <p><strong>Botox capilar</strong></p>
+          </li>
+          <li class="gallery__item reveal">
+            <div class="ph ph--perla" role="img" aria-label="Rubio claro en melena media con ondas"><img class="real-photo" src="assets/img/trabajo-rubio-perla.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+            <p><strong>Rubio perla</strong></p>
+          </li>
+          <li class="gallery__item reveal">
+            <div class="ph ph--malva" role="img" aria-label="Melena rubia con flequillo cortina"><img class="real-photo" src="assets/img/trabajo-capas-flequillo.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+            <p><strong>Capas con flequillo</strong></p>
+          </li>
+
+          <!-- Tarjeta "Ver más": indica que hay más trabajos en Instagram -->
+          <li class="gallery__item gallery__more reveal">
+            <a class="more-card" href="https://instagram.com/" target="_blank" rel="noopener">
+              <span class="more-card__stack" aria-hidden="true">
+                <span class="tone" style="--tone: var(--tone-miel)"></span>
+                <span class="tone" style="--tone: var(--tone-cobre)"></span>
+                <span class="tone" style="--tone: var(--tone-perla)"></span>
+                <span class="more-card__plus"><svg class="icon"><use href="#i-plus"/></svg></span>
+              </span>
+              <span class="more-card__title">Ver más trabajos</span>
+              <span class="more-card__handle">
+                <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
+                @malva.studio
+              </span>
+              <span class="more-card__cta" aria-hidden="true">
+                Ir a Instagram <svg class="icon"><use href="#i-arrow"/></svg>
+              </span>
+              <span class="visually-hidden">(se abre en Instagram)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: Cómo reservar y garantía -->
+    <section class="section" id="como-reservar" aria-labelledby="pasos-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow reveal"><span class="eyebrow__num">05</span> Cómo reservar</p>
+          <h2 class="section-title reveal" id="pasos-title">Tres pasos, <em>cero vueltas</em></h2>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">1</span>
+            <h3>Elige tu servicio</h3>
+            <p>Revisa la carta de precios y el trabajo de cada estilista.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">2</span>
+            <h3>Escríbenos por WhatsApp</h3>
+            <p>Mándanos una foto de tu cabello y te confirmamos precio y horario.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">3</span>
+            <h3>Llega y disfruta</h3>
+            <p>Te atendemos a tu hora. Si el tono no es el acordado, lo ajustamos.</p>
+          </li>
+        </ol>
+
+        <div class="guarantee reveal">
+          <svg class="icon guarantee__icon" aria-hidden="true"><use href="#i-shield"/></svg>
+          <div>
+            <h3>Garantía de color de 7 días</h3>
+            <p>Si en la primera semana tu color no es el que acordamos en el diagnóstico, lo corregimos sin costo. Solo escríbenos con una foto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: Testimonios -->
+    <section class="section section--tint" id="testimonios" aria-labelledby="testimonios-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">06</span> Opiniones</p>
+            <h2 class="section-title reveal" id="testimonios-title">Lo dicen <em>ellas</em></h2>
+          </div>
+          <p class="rating reveal">
+            <span class="rating__value" data-count="4.9" data-decimals="1">4.9</span>
+            <span class="rating__stars" role="img" aria-label="5 de 5 estrellas">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+            </span>
+            <span class="rating__meta"><span data-count="320">320</span> reseñas en Google</span>
+          </p>
+        </header>
+
+        <ul class="reviews">
+          <li class="review reveal">
+            <span class="review__stars" role="img" aria-label="5 de 5 estrellas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
+            <blockquote><p>“Llevaba años con el cabello naranja por otros salones. Andrea me hizo diagnóstico y salí con el miel que tenía guardado en Pinterest.”</p></blockquote>
+            <p class="review__author"><span class="avatar" aria-hidden="true">GL</span><span><strong>Gabriela L.</strong> Balayage miel</span></p>
+          </li>
+          <li class="review reveal">
+            <span class="review__stars" role="img" aria-label="5 de 5 estrellas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
+            <blockquote><p>“Me encantó saber el precio antes de ir. Karla hizo mi peinado de boda y aguantó toda la fiesta, hasta el baile final.”</p></blockquote>
+            <p class="review__author"><span class="avatar" aria-hidden="true">MR</span><span><strong>Mariela R.</strong> Peinado de novia</span></p>
+          </li>
+          <li class="review reveal">
+            <span class="review__stars" role="img" aria-label="5 de 5 estrellas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
+            <blockquote><p>“El botox capilar cambió mi cabello. Cero frizz con la humedad de San Salvador y me atendieron a la hora exacta.”</p></blockquote>
+            <p class="review__author"><span class="avatar" aria-hidden="true">DC</span><span><strong>Daniela C.</strong> Botox capilar</span></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: Promoción primera visita -->
+    <section class="promo" aria-labelledby="promo-title">
+      <div class="container promo__inner reveal">
+        <div class="promo__tones" aria-hidden="true">
+          <span class="tone" style="--tone: var(--tone-chocolate)"></span>
+          <span class="tone" style="--tone: var(--tone-cobre)"></span>
+          <span class="tone" style="--tone: var(--tone-miel)"></span>
+          <span class="tone" style="--tone: var(--tone-perla)"></span>
+        </div>
+        <div class="promo__copy">
+          <p class="promo__kicker">Primera visita</p>
+          <h2 class="promo__title" id="promo-title"><span data-count="15" data-suffix="%">15%</span> en cualquier servicio de color</h2>
+          <p>
+            Menciona el código
+            <button class="code" type="button" data-copy="MALVA15" aria-label="Copiar código MALVA15">
+              MALVA15 <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+            </button>
+            al reservar por WhatsApp. Válido de lunes a jueves.
+            <span class="copy-status" data-copy-status aria-live="polite"></span>
+          </p>
+        </div>
+        <a class="btn btn--light btn--lg" href="https://wa.me/503XXXXXXXX" data-wa="Hola Malva Studio, es mi primera visita y quiero usar el código MALVA15 en un servicio de color." target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          Usar mi 15%
+        </a>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: Preguntas frecuentes -->
+    <section class="section" id="preguntas" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <header class="faq-grid__head">
+          <p class="eyebrow reveal"><span class="eyebrow__num">07</span> Preguntas frecuentes</p>
+          <h2 class="section-title reveal" id="faq-title">Antes de <em>tu cita</em></h2>
+          <p class="reveal">¿No ves tu duda? Escríbenos y te responde una estilista, no un bot.</p>
+          <a class="btn btn--ghost reveal" href="https://wa.me/503XXXXXXXX" data-wa="Hola Malva Studio, tengo una pregunta antes de reservar:" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Hacer una pregunta
+          </a>
+        </header>
+
+        <div class="faq">
+          <details class="faq__item reveal">
+            <summary>¿Por qué algunos precios dicen “desde”?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>El costo final depende del largo, la densidad y el color de partida. Con una foto por WhatsApp te damos el precio exacto antes de que vengas, sin cargos sorpresa en caja.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>¿Necesito cita o puedo llegar?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Trabajamos con cita para respetar tu tiempo. Para cortes y brushing a veces hay espacios el mismo día; pregúntanos por WhatsApp.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>¿Qué es el botox capilar y cuánto dura?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Es un tratamiento de reconstrucción con activos que rellenan la fibra del cabello. No contiene toxina botulínica. Dura de 6 a 8 semanas según tu rutina de lavado.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>¿Cómo aparto fecha para mi boda?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Con un anticipo del 30% apartamos tu fecha. El peinado de novia incluye una prueba previa para definir el estilo con calma.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>¿Qué formas de pago aceptan?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Efectivo, tarjetas de crédito y débito, y transferencia bancaria.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>¿Y si necesito cancelar?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Avísanos con 24 horas de anticipación y reprogramamos sin costo.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: Ubicación, horario y CTA final -->
+    <section class="section section--tint" id="visitanos" aria-labelledby="visitanos-title">
+      <div class="container visit">
+        <div class="visit__copy">
+          <p class="eyebrow reveal"><span class="eyebrow__num">08</span> Visítanos</p>
+          <h2 class="section-title reveal" id="visitanos-title">Tu próxima cita <em>empieza aquí</em></h2>
+
+          <!-- Estado en vivo según el horario (lo calcula main.js) -->
+          <p class="open-status reveal" data-open-status hidden>
+            <span class="open-status__dot" aria-hidden="true"></span>
+            <span data-open-text></span>
+          </p>
+
+          <ul class="visit__info">
+            <li class="reveal">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              <span><strong>Dirección</strong>Calle de Ejemplo #123, Col. Escalón, San Salvador</span>
+            </li>
+            <li class="reveal">
+              <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+              <span><strong>Horario</strong>Lunes a viernes 9:00–19:00 · Sábado 8:00–17:00</span>
+            </li>
+            <li class="reveal">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span><strong>WhatsApp</strong>+503 XXXX-XXXX</span>
+            </li>
+          </ul>
+
+          <div class="visit__actions reveal">
+            <a class="btn btn--primary btn--lg" href="https://wa.me/503XXXXXXXX?text=Hola%20Malva%20Studio%2C%20quiero%20reservar%20una%20cita.%20%C2%BFQu%C3%A9%20horarios%20tienen%20disponibles%3F" data-wa="Hola Malva Studio, quiero reservar una cita. ¿Qué horarios tienen disponibles?" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Reservar por WhatsApp
+            </a>
+            <a class="btn btn--ghost btn--lg" href="https://maps.google.com/?q=San+Salvador" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              Cómo llegar
+            </a>
+          </div>
+        </div>
+
+        <div class="map reveal" role="img" aria-label="Espacio para mapa: ubicación del salón en San Salvador">
+          <span class="map__pulse" aria-hidden="true"></span>
+          <span class="map__pin" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
+          <span class="ph__label">Mapa · Reemplazar por iframe de Google Maps</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SECCIÓN: Pie de página -->
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="brand brand--inverse" href="#top" aria-label="Malva Studio, volver al inicio">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Malva<span class="brand__sub">studio</span></span>
+        </a>
+        <p>Salón de belleza y color en San Salvador. Nombre y datos de ejemplo para esta plantilla.</p>
+      </div>
+
+      <nav aria-label="Enlaces del pie de página">
+        <h2 class="site-footer__title">Explora</h2>
+        <ul>
+          <li><a href="#precios">Precios</a></li>
+          <li><a href="#antes-despues">Antes y después</a></li>
+          <li><a href="#equipo">Estilistas</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="site-footer__title">Síguenos</h2>
+        <ul class="social">
+          <li><a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram de Malva Studio"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+          <li><a href="https://tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok de Malva Studio"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+          <li><a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook de Malva Studio"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>© <span data-year>2026</span> Malva Studio. Todos los derechos reservados.</p>
+      <a href="#top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- SECCIÓN: Botón flotante de WhatsApp -->
+  <a class="wa-float" href="https://wa.me/503XXXXXXXX?text=Hola%20Malva%20Studio%2C%20quiero%20reservar%20una%20cita.%20%C2%BFQu%C3%A9%20horarios%20tienen%20disponibles%3F" target="_blank" rel="noopener" aria-label="Reservar por WhatsApp">
+    <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+    <span class="wa-float__label" aria-hidden="true">Reservar</span>
+  </a>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

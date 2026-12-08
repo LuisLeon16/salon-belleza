@@ -1,0 +1,74 @@
+/* ==========================================================================
+   VARIABLES — Glow Club (dirección: estudio pop)
+   Solo tokens. Para cambiar la marca, edita únicamente este archivo.
+   ========================================================================== */
+
+:root {
+  /* ---------- Colores ---------- */
+  --color-bg: #FFF4C2;            /* Mantequilla */
+  --color-surface: #FFFBEA;       /* Tarjetas */
+  --color-ink: #1A1F4B;           /* Azul marino: todo el texto (≈13:1) */
+  --color-ink-soft: #3D4270;      /* Texto secundario (≈8:1) */
+  --color-cherry: #D61F35;        /* Botones (blanco encima ≈5.1:1) */
+  --color-cherry-strong: #B0182B;
+  --color-on-cherry: #FFFFFF;
+  --color-pink: #FF8FC7;          /* Acento (con texto marino) */
+  --color-mint: #9BE3C3;          /* Acento (con texto marino) */
+  --color-sky: #A9C8FF;           /* Acento extra */
+  --color-on-ink: #FFF4C2;
+  --color-focus: #1A1F4B;
+  --color-whatsapp: #128C4B;
+
+  /* ---------- Trazo y sombra "sticker" ---------- */
+  --border: 2px solid var(--color-ink);
+  --shadow: 4px 4px 0 var(--color-ink);
+  --shadow-lg: 7px 7px 0 var(--color-ink);
+
+  /* ---------- Tipografía ---------- */
+  --font-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.25rem;
+  --fs-lg: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  --fs-xl: clamp(1.875rem, 1.3rem + 2.4vw, 3.25rem);
+  --fs-2xl: clamp(2.5rem, 1.5rem + 4.5vw, 5.25rem);
+  --fs-hero: clamp(3.25rem, 0.9rem + 8.5vw, 8rem);
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+  --fw-black: 800;
+
+  /* ---------- Espaciado (base 4px) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-section: clamp(4.5rem, 3rem + 5vw, 8rem);
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+
+  --container: 1200px;
+  --header-h: 4.5rem;
+
+  /* ---------- Formas ---------- */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* ---------- Movimiento: rebote amable ---------- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+
+  --z-header: 50;
+  --z-float: 60;
+}

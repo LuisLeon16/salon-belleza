@@ -1,0 +1,86 @@
+/* ==========================================================================
+   VARIABLES — Casa Ámbar (dirección: ritual nocturno)
+   Solo tokens. Para cambiar la marca, edita únicamente este archivo.
+   ========================================================================== */
+
+:root {
+  /* ---------- Fondos (oscuros, cálidos) ---------- */
+  --color-bg: #16110F;             /* Humo profundo */
+  --color-surface: #1F1815;        /* Tarjetas */
+  --color-surface-2: #2A211D;      /* Superficie elevada */
+  --color-line: rgba(243, 234, 223, 0.12);
+  --color-line-strong: rgba(243, 234, 223, 0.28);
+
+  /* ---------- Texto ---------- */
+  --color-text: #F3EADF;           /* Marfil (≈16:1) */
+  --color-text-soft: #CDBFB1;      /* Secundario (≈11:1) */
+  --color-text-muted: #A3958A;     /* Metadatos (≈6.4:1) */
+
+  /* ---------- Acentos ---------- */
+  --color-amber: #E8B86B;          /* Luz de vela: CTA, detalles (≈10:1) */
+  --color-amber-strong: #F2CB8A;   /* Hover */
+  --color-on-amber: #16110F;
+  --color-terracotta: #B5643C;     /* Decorativo: halos, filetes (no para texto pequeño) */
+  --color-glow: rgba(232, 184, 107, 0.22);
+
+  /* ---------- Utilidades ---------- */
+  --color-focus: #F2CB8A;
+  --color-whatsapp: #1E9E55;
+  --color-whatsapp-strong: #188246;
+
+  /* ---------- Tipografía ---------- */
+  --font-display: "Cormorant Garamond", "Cormorant", Garamond, Georgia, serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);
+  --fs-xl: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  --fs-2xl: clamp(2.5rem, 1.6rem + 3.8vw, 4.75rem);
+  --fs-hero: clamp(3rem, 1.6rem + 6vw, 7rem);
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  --lh-tight: 1;
+  --lh-snug: 1.2;
+  --lh-body: 1.7;
+
+  --tracking-caps: 0.2em;
+
+  /* ---------- Espaciado (base 4px, generoso: ritmo lento) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+  --space-section: clamp(5rem, 3.5rem + 6vw, 10rem);
+  --gutter: clamp(1.25rem, 0.8rem + 2.4vw, 3rem);
+
+  --container: 1160px;
+  --header-h: 4.5rem;
+
+  /* ---------- Formas ---------- */
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* ---------- Movimiento: lento y suave ---------- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-soft: cubic-bezier(0.45, 0, 0.25, 1);
+  --dur-fast: 200ms;
+  --dur-base: 320ms;
+  --dur-reveal: 1200ms;
+
+  --z-header: 50;
+  --z-float: 60;
+}
